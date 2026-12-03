@@ -429,11 +429,16 @@ function toggleTheme(){
 }
 function showView(view){
  currentView=view;
- document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ const listViews=['all','today','upcoming','overdue','active','completed'];
+ const targetId=view==='dashboard'?'view-dashboard':
+  view==='calendar'?'view-calendar':
+  view==='settings'?'view-settings':
+  listViews.includes(view)?'view-list':null;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===targetId));
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
  if(view==='dashboard')renderDashboard();
  if(view==='calendar')renderCalendar();
- if(['all','today','upcoming','overdue','active','completed'].includes(view)){
+ if(listViews.includes(view)){
   const titles={all:'All tasks',today:'Today',upcoming:'Upcoming tasks',overdue:'Overdue tasks',active:'Active tasks',completed:'Completed tasks'};
   $('list-title').textContent=titles[view];
   $('list-eyebrow').textContent=view.toUpperCase()+' / TASK MANAGER';
